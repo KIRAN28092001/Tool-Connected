@@ -1,0 +1,8 @@
+# Netlify deployment — the Next.js runtime is detected and installed automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

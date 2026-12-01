@@ -1,8 +1,31 @@
 # MC Aquatic — Tool Tracking (separate copy of ToolConnected)
 
-This folder holds a **separate** copy of the ToolConnected database for MC Aquatic.
+This folder is a **separate** copy of the ToolConnected app (Next.js) and its database, for MC Aquatic.
 It runs on its own Supabase project (on a different Supabase account), so nothing here
 touches the existing ToolConnected app or its data.
+
+- App source: copied from `KIRAN28092001/KIRAN28092001` (branch `claude/epic-lovelace-15w4mz`, commit `4bb8319`).
+  The only changes are the name "MC Aquatic" in the UI, page titles, PDF reports, e-mail templates and package name.
+- Full app documentation (features, roles, deployment): [`APP_GUIDE.md`](APP_GUIDE.md).
+
+## Run locally
+
+```bash
+npm ci
+```
+Create `.env.local` from `.env.example` (URL and keys from the project below; the service-role key is under
+Project Settings → API and must stay server-side), then:
+```bash
+npm run dev
+```
+
+## Deploy
+
+Vercel or Netlify (both configs are included). Set the five variables from `.env.example`
+(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+`NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`) and set the project root to `mc-aquatic`. After the first deploy,
+set Supabase **Authentication → URL Configuration** Site URL to the app URL and add
+`/auth/callback`, `/reset-password` and `/accept-invite` on that domain to Redirect URLs.
 
 ## What's here
 
@@ -36,7 +59,14 @@ Everything else is identical.
 - `setup.sql` has been run there and checked against ToolConnected: 63 functions, 45 access rules,
   22 triggers, 325 columns, both storage buckets, the housekeeping job and live updates all match.
 - First admin: sai@mcaquatic.com (active, approved; password set 2026-12-01 — change it after first sign-in).
-- Still to do: Site URL (once the app is hosted), custom SMTP for e-mail.
+- Auth settings applied: e-mail confirmation on, 6-digit codes, 10-character minimum password,
+  localhost redirect URLs.
+- Still to do:
+  - Host the app, then set the Site URL and redirect URLs to the hosted address.
+  - Connect a custom SMTP provider (Authentication → Emails → SMTP). Supabase only allows the
+    MC Aquatic code e-mail templates (`supabase/templates/*.html`) once SMTP is set; until then the
+    default link e-mails are sent, which the app also accepts.
+  - Optional e-mail notifications: deploy `supabase/functions/send-notification-email` (see APP_GUIDE.md §3).
 
 ## Setting up the new Supabase project (manual steps, for reference)
 

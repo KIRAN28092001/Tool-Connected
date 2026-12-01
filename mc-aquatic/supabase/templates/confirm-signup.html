@@ -1,0 +1,8 @@
+<div style="font-family:Arial,sans-serif;color:#1C1C1E;max-width:520px">
+  <h2 style="margin:0 0 12px">Verify your e-mail for MC Aquatic</h2>
+  <p>Enter this code on the registration screen to verify <strong>{{ .Email }}</strong>:</p>
+  <p style="font-size:32px;font-weight:bold;letter-spacing:8px;background:#FAF5EA;border:2px solid #F5B800;border-radius:12px;padding:12px 20px;display:inline-block">{{ .Token }}</p>
+  <p>Closed the page? Continue at <a href="{{ .SiteURL }}/register?step=verify&email={{ .Email }}">{{ .SiteURL }}/register</a>.</p>
+  <p>After verification an administrator reviews your registration. You'll be e-mailed when you can sign in.</p>
+  <p style="color:#666;font-size:12px">If you didn't request this, ignore this e-mail.</p>
+</div>
