@@ -35,7 +35,8 @@ Everything else is identical.
 - Publishable key (safe for the browser): `sb_publishable_lDmxBinAlXKqN01uwtvRHg_qEvVK_6q`
 - `setup.sql` has been run there and checked against ToolConnected: 63 functions, 45 access rules,
   22 triggers, 325 columns, both storage buckets, the housekeeping job and live updates all match.
-- Still to do: first admin account, Site URL (once the app is hosted), custom SMTP for e-mail.
+- First admin: sai@mcaquatic.com (active, approved; no password yet — set it with "Forgot password" once the app is hosted).
+- Still to do: Site URL (once the app is hosted), custom SMTP for e-mail.
 
 ## Setting up the new Supabase project (manual steps, for reference)
 
