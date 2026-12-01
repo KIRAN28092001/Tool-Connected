@@ -59,13 +59,13 @@ Everything else is identical.
 - `setup.sql` has been run there and checked against ToolConnected: 63 functions, 45 access rules,
   22 triggers, 325 columns, both storage buckets, the housekeeping job and live updates all match.
 - First admin: sai@mcaquatic.com (active, approved; password set 2026-12-01 — change it after first sign-in).
+- Sign-in e-mails are sent through Gmail SMTP as "MC Aquatic" <toolconnected@gmail.com>
+  (App Password; about 500 e-mails/day Gmail limit; Supabase limit set to 100/hour), using the
+  MC Aquatic templates in `supabase/templates/` (6-digit codes for sign-up and invites, link for password reset).
 - Auth settings applied: e-mail confirmation on, 6-digit codes, 10-character minimum password,
   localhost redirect URLs.
 - Still to do:
   - Host the app, then set the Site URL and redirect URLs to the hosted address.
-  - Connect a custom SMTP provider (Authentication → Emails → SMTP). Supabase only allows the
-    MC Aquatic code e-mail templates (`supabase/templates/*.html`) once SMTP is set; until then the
-    default link e-mails are sent, which the app also accepts.
   - Optional e-mail notifications: deploy `supabase/functions/send-notification-email` (see APP_GUIDE.md §3).
 
 ## Setting up the new Supabase project (manual steps, for reference)
