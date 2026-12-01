@@ -28,7 +28,16 @@ functions, the `tool-images` and `evidence` storage buckets, live updates (Realt
 
 Everything else is identical.
 
-## Setting up the new Supabase project
+## Live project (installed 2026-12-01)
+
+- Supabase project: `toolconnected@gmail.com's Project`, ref `armnorlqjjwacqcvdspp` (us-west-2)
+- Project URL: `https://armnorlqjjwacqcvdspp.supabase.co`
+- Publishable key (safe for the browser): `sb_publishable_lDmxBinAlXKqN01uwtvRHg_qEvVK_6q`
+- `setup.sql` has been run there and checked against ToolConnected: 63 functions, 45 access rules,
+  22 triggers, 325 columns, both storage buckets, the housekeeping job and live updates all match.
+- Still to do: first admin account, Site URL (once the app is hosted), custom SMTP for e-mail.
+
+## Setting up the new Supabase project (manual steps, for reference)
 
 1. In the **new** Supabase account, create a project (any name, e.g. `mc-aquatic-tools`).
 2. Open **SQL Editor → New query**, paste the whole of `supabase/setup.sql`, click **Run**. Run it once only.
