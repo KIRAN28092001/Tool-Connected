@@ -6,3 +6,8 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Run the app with Netlify's Next.js runtime (server pages, API routes, middleware).
+# Without it Netlify publishes the raw .next build output as static files and every page 404s.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
