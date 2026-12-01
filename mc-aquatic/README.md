@@ -53,6 +53,8 @@ Everything else is identical.
 
 ## Live project (installed 2026-12-01)
 
+- Live app: https://toolconnected.netlify.app (Netlify, branch `claude/great-gauss-ehyg2w`, base directory `mc-aquatic`).
+  Supabase Site URL and redirect URLs point there.
 - Supabase project: `toolconnected@gmail.com's Project`, ref `armnorlqjjwacqcvdspp` (us-west-2)
 - Project URL: `https://armnorlqjjwacqcvdspp.supabase.co`
 - Publishable key (safe for the browser): `sb_publishable_lDmxBinAlXKqN01uwtvRHg_qEvVK_6q`
@@ -65,7 +67,6 @@ Everything else is identical.
 - Auth settings applied: e-mail confirmation on, 6-digit codes, 10-character minimum password,
   localhost redirect URLs.
 - Still to do:
-  - Host the app, then set the Site URL and redirect URLs to the hosted address.
   - Optional e-mail notifications: deploy `supabase/functions/send-notification-email` (see APP_GUIDE.md §3).
 
 ## Setting up the new Supabase project (manual steps, for reference)
