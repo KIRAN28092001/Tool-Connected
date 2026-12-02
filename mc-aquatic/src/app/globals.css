@@ -11,6 +11,8 @@
   }
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Base text size 15px (was the browser default 16px); all rem-based text and spacing scale with it. */
+    font-size: 93.75%;
   }
   body {
     @apply bg-stone-100 text-zinc-900 antialiased dark:bg-brand-coal dark:text-zinc-100;
