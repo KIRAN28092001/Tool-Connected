@@ -25,7 +25,7 @@ export function ReportTable({ report }: { report: Report }) {
     const autoTable = (await import("jspdf-autotable")).default;
     const doc = new jsPDF({ orientation: report.columns.length > 5 ? "landscape" : "portrait", unit: "pt", format: "letter" });
     doc.setFontSize(16);
-    doc.text(`MC Aquatic — ${report.title}`, 40, 40);
+    doc.text(`MC Aquatic: ${report.title}`, 40, 40);
     doc.setFontSize(9);
     doc.setTextColor(100);
     doc.text(`Generated ${new Date().toLocaleString()}`, 40, 56);
@@ -67,7 +67,7 @@ export function ReportTable({ report }: { report: Report }) {
           <thead><tr>{report.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
           <tbody>
             {report.rows.map((r, i) => (
-              <tr key={i}>{r.map((c, j) => <td key={j} className={typeof c === "number" ? "tabular-nums" : undefined}>{c ?? "—"}</td>)}</tr>
+              <tr key={i}>{r.map((c, j) => <td key={j} className={typeof c === "number" ? "tabular-nums" : undefined}>{c ?? "-"}</td>)}</tr>
             ))}
           </tbody>
         </table>

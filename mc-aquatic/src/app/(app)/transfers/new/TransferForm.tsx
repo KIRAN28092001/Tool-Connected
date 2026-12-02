@@ -110,7 +110,7 @@ export function TransferForm({ me, units, members, projects, initialCode, userId
                 <label htmlFor="tf-unit" className="sr-only">Or pick from your tools</label>
                 <select id="tf-unit" className="input" value="" onChange={(e) => pickUnit(e.target.value)}>
                   <option value="">…or pick from {units.length} checked-out tool{units.length > 1 ? "s" : ""}</option>
-                  {units.map((u) => <option key={u.id} value={u.unit_code}>{u.unit_code} — {u.parent?.name}{u.current_holder_id !== me.id ? ` (${u.holder?.full_name ?? "crew"})` : ""}</option>)}
+                  {units.map((u) => <option key={u.id} value={u.unit_code}>{u.unit_code} · {u.parent?.name}{u.current_holder_id !== me.id ? ` (${u.holder?.full_name ?? "crew"})` : ""}</option>)}
                 </select>
               </div>
             )}
@@ -137,7 +137,7 @@ export function TransferForm({ me, units, members, projects, initialCode, userId
         <label htmlFor="tf-to" className="label">3. Receiving employee <span className="text-red-700">*</span></label>
         <select id="tf-to" className="input" value={toUser} onChange={(e) => setToUser(e.target.value)} aria-invalid={!!errors.to}>
           <option value="">Select a crew member on this project…</option>
-          {receivers.map((r) => <option key={r.id} value={r.id}>{r.full_name}{r.job_title ? ` — ${r.job_title}` : ""}</option>)}
+          {receivers.map((r) => <option key={r.id} value={r.id}>{r.full_name}{r.job_title ? ` · ${r.job_title}` : ""}</option>)}
         </select>
         {errors.to && <p className="field-error">{errors.to}</p>}
       </div>

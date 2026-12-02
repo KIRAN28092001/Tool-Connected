@@ -75,7 +75,7 @@ export function RequestToolDialog({
     toast(
       "success",
       res.queued
-        ? `${res.request_number} submitted. No unit free right now — you're #${res.queue_position} in the queue.`
+        ? `${res.request_number} submitted. No unit free right now. You're #${res.queue_position} in the queue.`
         : `${res.request_number} sent to your Project Lead for approval. ${res.unit_code} is held for you.`
     );
     onSubmitted?.();
@@ -91,7 +91,7 @@ export function RequestToolDialog({
             <div className="font-bold">{target.brand} · {target.name}</div>
             <div className="font-mono text-xs">{target.unit_code ? `Unit ${target.unit_code}` : `Parent ${target.parent_code}`}</div>
             <div className="mt-1 text-xs font-semibold">
-              {target.available_units > 0 ? `${target.available_units} available — one will be held for you` : "Unavailable — your request will join the queue"}
+              {target.available_units > 0 ? `${target.available_units} available, one will be held for you` : "Unavailable. Your request will join the queue"}
             </div>
           </div>
 

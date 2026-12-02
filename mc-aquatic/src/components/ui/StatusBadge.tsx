@@ -30,7 +30,7 @@ export function requestStage(status: RequestStatus, pick?: PickRef[] | PickRef) 
   const tickets = Array.isArray(pick) ? pick : pick ? [pick] : [];
   const active = tickets.find((t) => t && (t.status === "open" || t.status === "picked"));
   if (status === "approved") {
-    if (active?.status === "open") return { label: "Approved — Awaiting Pick", tone: "purple" as const, stage: "awaiting_pick" as const, ticket: active.ticket_number };
+    if (active?.status === "open") return { label: "Approved: Awaiting Pick", tone: "purple" as const, stage: "awaiting_pick" as const, ticket: active.ticket_number };
     return { label: "Ready for Pickup", tone: "green" as const, stage: "ready" as const, ticket: active?.ticket_number };
   }
   const m = REQUEST_META[status];

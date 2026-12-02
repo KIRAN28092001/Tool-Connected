@@ -116,7 +116,7 @@ export function ImportTools({ categories, projects, existingSerials }: { categor
   async function downloadTemplate() {
     const { default: writeXlsxFile } = await import("write-excel-file/browser");
     const header = COLUMNS.map((c) => ({ value: c.title + (("required" in c && c.required) ? " *" : ""), fontWeight: "bold" as const, backgroundColor: "#F5B800" }));
-    const example1 = ["M18 FUEL 1/2\" Drill/Driver", "Milwaukee", categories[0]?.name ?? "Drills", "2903-20", 3, new Date("2025-03-15"), 229, "Home Depot Pro", projects[0]?.code ?? "", "Tool Crib A — Shelf 1", 1, 180, new Date("2028-03-15"), "SN-0001; SN-0002; SN-0003", "Example row — delete before importing"];
+    const example1 = ["M18 FUEL 1/2\" Drill/Driver", "Milwaukee", categories[0]?.name ?? "Drills", "2903-20", 3, new Date("2025-03-15"), 229, "Home Depot Pro", projects[0]?.code ?? "", "Tool Crib A, Shelf 1", 1, 180, new Date("2028-03-15"), "SN-0001; SN-0002; SN-0003", "Example row: delete before importing"];
     const example2 = ["6' Fiberglass Step Ladder", "Werner", "Ladders", "FS106", 2, "", 159, "", "", "Ladder Rack", 1, 365, "", "", ""];
     const toCells = (r: unknown[]) => r.map((v) => (v === "" ? null : v instanceof Date ? { value: v, type: Date, format: "yyyy-mm-dd" } : { value: v }));
     const ref = [
@@ -150,7 +150,7 @@ export function ImportTools({ categories, projects, existingSerials }: { categor
       });
       if (m.name !== undefined && m.quantity !== undefined) { headerIdx = i; map = m; break; }
     }
-    if (headerIdx < 0) return setHeaderError("Couldn't find the header row. Use the template — it needs at least “Tool Name” and “Quantity” columns.");
+    if (headerIdx < 0) return setHeaderError("Couldn't find the header row. Use the template. It needs at least “Tool Name” and “Quantity” columns.");
     const missing = COLUMNS.filter((c) => "required" in c && c.required && map[c.key] === undefined).map((c) => c.title);
     if (missing.length) return setHeaderError(`Missing required column(s): ${missing.join(", ")}.`);
 
@@ -218,7 +218,7 @@ export function ImportTools({ categories, projects, existingSerials }: { categor
       out.push({ row, raw, payload, errors });
     });
     if (!out.length) return setHeaderError("No tool rows found under the header.");
-    if (out.length > 500) return setHeaderError(`The file has ${out.length} rows — import at most 500 at a time.`);
+    if (out.length > 500) return setHeaderError(`The file has ${out.length} rows. Import at most 500 at a time.`);
     setRows(out);
   }
 
@@ -307,7 +307,7 @@ export function ImportTools({ categories, projects, existingSerials }: { categor
           </div>
           <ul className="grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {result.created.map((c) => (
-              <li key={c.id}><Link href={`/inventory/${c.id}`} className="hover:underline"><span className="font-mono font-bold">{c.parent_code}</span> — {c.name} ({c.units})</Link></li>
+              <li key={c.id}><Link href={`/inventory/${c.id}`} className="hover:underline"><span className="font-mono font-bold">{c.parent_code}</span> · {c.name} ({c.units})</Link></li>
             ))}
           </ul>
         </div>
@@ -327,12 +327,12 @@ export function ImportTools({ categories, projects, existingSerials }: { categor
                 <tr key={r.row} className={r.payload ? "" : "bg-red-50 dark:bg-red-950/30"}>
                   <td className="tabular-nums">{r.row}</td>
                   <td className="min-w-[180px]">{r.payload ? <Badge tone="green">Ready</Badge> : <ul className="space-y-0.5 text-xs font-semibold text-red-700 dark:text-red-300">{r.errors.map((e) => <li key={e}>• {e}</li>)}</ul>}</td>
-                  <td><div className="font-semibold">{r.raw.name || "—"}</div><div className="text-xs text-zinc-500">{r.raw.brand} {r.raw.model_number}</div></td>
+                  <td><div className="font-semibold">{r.raw.name || "-"}</div><div className="text-xs text-zinc-500">{r.raw.brand} {r.raw.model_number}</div></td>
                   <td>{r.raw.category}</td>
                   <td className="tabular-nums">{r.raw.quantity}</td>
                   <td>{r.raw.project || <span className="text-zinc-500">Company</span>}</td>
-                  <td className="max-w-[200px] truncate font-mono text-xs">{r.raw.serials || "—"}</td>
-                  <td className="whitespace-nowrap text-xs">{r.raw.warranty || "—"}</td>
+                  <td className="max-w-[200px] truncate font-mono text-xs">{r.raw.serials || "-"}</td>
+                  <td className="whitespace-nowrap text-xs">{r.raw.warranty || "-"}</td>
                 </tr>
               ))}
             </tbody>

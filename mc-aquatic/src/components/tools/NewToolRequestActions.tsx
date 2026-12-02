@@ -54,19 +54,19 @@ export function NewToolRequestActions({ req, canReview, canCancel, tools }: { re
       <Dialog
         open={!!action}
         onClose={() => setAction(null)}
-        title={action ? `${LABEL[action]} — ${req.request_number}` : ""}
+        title={action ? `${LABEL[action]} · ${req.request_number}` : ""}
         footer={<><button className="btn btn-outline" onClick={() => setAction(null)}>Back</button><button className={`btn ${action === "rejected" || action === "cancelled" ? "btn-danger" : "btn-primary"}`} disabled={busy} onClick={submit}>{action ? LABEL[action] : ""}</button></>}
       >
         <div className="space-y-3">
           <p className="text-sm"><strong>{req.quantity}× {req.tool_name}</strong>{req.model_number ? ` (${req.model_number})` : ""} for {req.project?.name}</p>
           {action === "received" && (
             <div className="space-y-2 rounded-xl bg-zinc-100 p-3 dark:bg-zinc-800">
-              <p className="text-sm">Add the new tool to inventory first so it gets barcodes, then link it here — the requester is told it&apos;s ready to request.</p>
+              <p className="text-sm">Add the new tool to inventory first so it gets barcodes, then link it here. The requester is told it&apos;s ready to request.</p>
               <Link href={addHref} className="btn btn-outline btn-sm" target="_blank">Add to inventory (opens new tab)</Link>
               <label htmlFor={`nt-tool-${req.id}`} className="label">Linked catalog tool (optional)</label>
               <select id={`nt-tool-${req.id}`} className="input" value={tool} onChange={(e) => setTool(e.target.value)}>
-                <option value="">— none —</option>
-                {tools.map((t) => <option key={t.id} value={t.id}>{t.parent_code} — {t.name}</option>)}
+                <option value="">None</option>
+                {tools.map((t) => <option key={t.id} value={t.id}>{t.parent_code} · {t.name}</option>)}
               </select>
             </div>
           )}

@@ -44,8 +44,8 @@ export function TransferActions({ transferId, unitCode, canAcknowledge, canRevie
               defaultCamera
               submitLabel="Accept"
               onSubmit={(c) => {
-                if (c.toUpperCase() !== unitCode.toUpperCase()) return toast("error", `Scanned ${c} — this transfer is for ${unitCode}.`);
-                call("acknowledge_transfer", { p_transfer: transferId, p_accept: true, p_scanned_code: c, p_comment: null }, "Transfer accepted — the tool is now in your custody.");
+                if (c.toUpperCase() !== unitCode.toUpperCase()) return toast("error", `Scanned ${c}, but this transfer is for ${unitCode}.`);
+                call("acknowledge_transfer", { p_transfer: transferId, p_accept: true, p_scanned_code: c, p_comment: null }, "Transfer accepted. The tool is now in your custody.");
               }}
             />
           )}
@@ -62,7 +62,7 @@ export function TransferActions({ transferId, unitCode, canAcknowledge, canRevie
       )}
 
       <ConfirmDialog open={confirmAccept} onClose={() => setConfirmAccept(false)} busy={busy} title="Accept this tool?" confirmLabel="Accept custody"
-        onConfirm={() => call("acknowledge_transfer", { p_transfer: transferId, p_accept: true, p_scanned_code: null, p_comment: null }, "Transfer accepted — the tool is now in your custody.")}>
+        onConfirm={() => call("acknowledge_transfer", { p_transfer: transferId, p_accept: true, p_scanned_code: null, p_comment: null }, "Transfer accepted. The tool is now in your custody.")}>
         You confirm you physically received <span className="font-mono font-bold">{unitCode}</span> and are now responsible for it.
       </ConfirmDialog>
 
@@ -75,7 +75,7 @@ export function TransferActions({ transferId, unitCode, canAcknowledge, canRevie
       <Dialog open={!!review} onClose={() => setReview(null)} title={review === "approved" ? "Approve transfer" : review === "rejected" ? "Reject transfer" : "Flag transfer"}
         footer={<><button className="btn btn-outline" onClick={() => setReview(null)}>Back</button>
           <button className={`btn ${review === "approved" ? "btn-primary" : "btn-danger"}`} disabled={busy || (review !== "approved" && comment.trim().length < 3)}
-            onClick={() => call("review_transfer", { p_transfer: transferId, p_decision: review, p_comment: comment || null }, review === "approved" ? "Transfer approved." : review === "rejected" ? "Transfer rejected — custody restored to the original holder." : "Transfer flagged for Admin & Inventory.")}>
+            onClick={() => call("review_transfer", { p_transfer: transferId, p_decision: review, p_comment: comment || null }, review === "approved" ? "Transfer approved." : review === "rejected" ? "Transfer rejected. Custody restored to the original holder." : "Transfer flagged for Admin & Inventory.")}>
             {review === "approved" ? "Approve" : review === "rejected" ? "Reject" : "Flag"}
           </button></>}>
         <p className="mb-3 text-sm">{review === "rejected" ? "Rejecting returns custody to the original holder." : review === "flagged" ? "Flagging alerts Admins and Inventory Managers for follow-up without changing custody." : "Confirms the handoff is acceptable."}</p>

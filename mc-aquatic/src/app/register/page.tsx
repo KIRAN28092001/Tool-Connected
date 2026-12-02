@@ -111,7 +111,7 @@ function RegisterInner() {
 
   if (step === "code") {
     return (
-      <AuthFrame title="Check your e-mail" subtitle="Step 2 of 3 — verify your e-mail address">
+      <AuthFrame title="Check your e-mail" subtitle="Step 2 of 3: verify your e-mail address">
         {!f.email ? (
           <p className="text-center text-sm">Missing e-mail address. <Link className="font-bold text-amber-800 underline" href="/register">Start again</Link></p>
         ) : (
@@ -133,7 +133,7 @@ function RegisterInner() {
   );
 
   return (
-    <AuthFrame title="Create your account" subtitle="Step 1 of 3 — register, verify your e-mail, then an administrator approves you.">
+    <AuthFrame title="Create your account" subtitle="Step 1 of 3: register, verify your e-mail, then an administrator approves you.">
       {formError && <p className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm font-semibold text-red-900" role="alert">{formError}</p>}
       <form onSubmit={submit} noValidate className="space-y-3">
         {field("full_name", "Full name", { autoComplete: "name" }, true)}

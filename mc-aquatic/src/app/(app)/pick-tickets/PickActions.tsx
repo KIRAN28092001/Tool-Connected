@@ -33,7 +33,7 @@ export function PickButton({ ticket }: { ticket: { id: string; ticket_number: st
       <Dialog open={open} onClose={() => setOpen(false)} title={`Pick ${ticket.ticket_number}`}>
         <div className="space-y-3">
           <p className="text-sm">
-            Scan the <strong>{ticket.tool}</strong> you pulled from the shelf{ticket.suggested ? <> (suggested <span className="font-mono font-bold">{ticket.suggested}</span> — any available unit of this tool works)</> : null}.
+            Scan the <strong>{ticket.tool}</strong> you pulled from the shelf{ticket.suggested ? <> (suggested <span className="font-mono font-bold">{ticket.suggested}</span>, but any available unit of this tool works)</> : null}.
           </p>
           <div>
             <label htmlFor={`pick-notes-${ticket.id}`} className="label">Staging note (optional)</label>

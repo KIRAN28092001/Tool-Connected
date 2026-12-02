@@ -72,14 +72,14 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
               <dt className="text-zinc-500">Parent code</dt><dd className="font-mono">{u.parent?.parent_code}</dd>
-              <dt className="text-zinc-500">Serial no.</dt><dd className="font-mono">{u.serial_number ?? "—"}</dd>
+              <dt className="text-zinc-500">Serial no.</dt><dd className="font-mono">{u.serial_number ?? "-"}</dd>
               <dt className="text-zinc-500">Purchased</dt><dd>{fmtDate(u.purchase_date)}</dd>
               <dt className="text-zinc-500">Warranty</dt><dd><WarrantyBadge expires={u.warranty_expires_on} /></dd>
-              <dt className="text-zinc-500">Location</dt><dd>{u.location ?? "—"}</dd>
-              <dt className="text-zinc-500">Holder</dt><dd className="font-semibold">{u.holder?.full_name ?? (u.current_holder_id ? "Crew member" : "—")}</dd>
-              <dt className="text-zinc-500">Project</dt><dd>{u.project ? <Link className="link" href={`/projects/${u.project.id}`}>{u.project.name}</Link> : "—"}</dd>
+              <dt className="text-zinc-500">Location</dt><dd>{u.location ?? "-"}</dd>
+              <dt className="text-zinc-500">Holder</dt><dd className="font-semibold">{u.holder?.full_name ?? (u.current_holder_id ? "Crew member" : "-")}</dd>
+              <dt className="text-zinc-500">Project</dt><dd>{u.project ? <Link className="link" href={`/projects/${u.project.id}`}>{u.project.name}</Link> : "-"}</dd>
               {active && (<><dt className="text-zinc-500">Checked out</dt><dd>{fmtDateTime(active.checked_out_at)}</dd>
-                <dt className="text-zinc-500">Approved by</dt><dd>{active.approver?.full_name ?? "—"}</dd>
+                <dt className="text-zinc-500">Approved by</dt><dd>{active.approver?.full_name ?? "-"}</dd>
                 <dt className="text-zinc-500">Due back</dt><dd className={isOverdue(active.expected_return_date) ? "font-bold text-red-700 dark:text-red-400" : "font-semibold"}>{fmtDate(active.expected_return_date)}{isOverdue(active.expected_return_date) ? " (overdue)" : ""}</dd></>)}
               {u.reserved_until && (<><dt className="text-zinc-500">Reserved until</dt><dd>{fmtDateTime(u.reserved_until)}</dd></>)}
               <dt className="text-zinc-500">Last service</dt><dd>{fmtDate(u.last_maintenance_at)}</dd>
@@ -98,7 +98,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
                     <div className="flex items-center justify-between gap-2"><span className="font-bold capitalize">{m.type}</span><Badge tone={m.status === "completed" ? "green" : "orange"}>{m.status}</Badge></div>
                     <p className="mt-1">{m.description}</p>
                     {m.resolution && <p className="mt-1 text-zinc-600 dark:text-zinc-400">✔ {m.resolution}</p>}
-                    <p className="mt-1 text-xs text-zinc-500">Opened {fmtDate(m.opened_at)} by {m.opener?.full_name ?? "—"}{m.completed_at ? ` · closed ${fmtDate(m.completed_at)}` : ""}{m.cost ? ` · ${money(Number(m.cost))}` : ""}{m.vendor ? ` · ${m.vendor}` : ""}</p>
+                    <p className="mt-1 text-xs text-zinc-500">Opened {fmtDate(m.opened_at)} by {m.opener?.full_name ?? "-"}{m.completed_at ? ` · closed ${fmtDate(m.completed_at)}` : ""}{m.cost ? ` · ${money(Number(m.cost))}` : ""}{m.vendor ? ` · ${m.vendor}` : ""}</p>
                   </li>
                 ))}
               </ul>

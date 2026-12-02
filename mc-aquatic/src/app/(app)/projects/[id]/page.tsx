@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             <div>
               <div className="flex items-center gap-2 text-lg font-extrabold">
                 {outstanding.length ? <AlertTriangle className="h-5 w-5 text-red-600" aria-hidden /> : null}
-                Project completed{p.end_date ? ` on ${fmtDate(p.end_date)}` : ""} — {outstanding.length ? `${outstanding.length} tool(s) not returned by ${byPerson.size} person(s)` : "all tools returned"}
+                Project completed{p.end_date ? ` on ${fmtDate(p.end_date)}` : ""}: {outstanding.length ? `${outstanding.length} tool(s) not returned by ${byPerson.size} person(s)` : "all tools returned"}
               </div>
               <p className="text-sm text-zinc-700 dark:text-zinc-300">The project is inactive. Its tools are now company tools with no project assigned.</p>
             </div>

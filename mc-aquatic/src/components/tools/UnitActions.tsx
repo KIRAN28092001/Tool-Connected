@@ -34,7 +34,7 @@ export function UnitActions({ unit, openMaintenance, isStaff, org }: { unit: Row
   const [reason, setReason] = useState("");
 
   const busyUnit = ["checked_out", "in_transfer", "reserved", "pending_approval"].includes(unit.status);
-  const label = { code: unit.unit_code, title: unit.parent?.name ?? "", subtitle: `${unit.parent?.brand ?? ""} · S/N ${unit.serial_number ?? "—"}`, org };
+  const label = { code: unit.unit_code, title: unit.parent?.name ?? "", subtitle: `${unit.parent?.brand ?? ""} · S/N ${unit.serial_number ?? "-"}`, org };
 
   async function run(fn: () => PromiseLike<{ error: unknown }>, ok: string) {
     setBusy(true);
@@ -81,7 +81,7 @@ export function UnitActions({ unit, openMaintenance, isStaff, org }: { unit: Row
       </Dialog>
 
       <Dialog open={panel === "maint"} onClose={() => setPanel(null)} title="Send to maintenance"
-        footer={<><button className="btn btn-outline" onClick={() => setPanel(null)}>Cancel</button><button className="btn btn-primary" disabled={busy || mDesc.trim().length < 3} onClick={() => run(() => sb().rpc("open_maintenance", { p_unit: unit.id, p_type: mType, p_description: mDesc, p_vendor: mVendor || null }), "Maintenance opened — unit blocked from checkout")}>Open work order</button></>}>
+        footer={<><button className="btn btn-outline" onClick={() => setPanel(null)}>Cancel</button><button className="btn btn-primary" disabled={busy || mDesc.trim().length < 3} onClick={() => run(() => sb().rpc("open_maintenance", { p_unit: unit.id, p_type: mType, p_description: mDesc, p_vendor: mVendor || null }), "Maintenance opened. Unit blocked from checkout")}>Open work order</button></>}>
         <div className="space-y-3">
           <div><label htmlFor="m-type" className="label">Type</label>
             <select id="m-type" className="input" value={mType} onChange={(e) => setMType(e.target.value)}>
@@ -97,13 +97,13 @@ export function UnitActions({ unit, openMaintenance, isStaff, org }: { unit: Row
         <div className="space-y-3">
           <div><label htmlFor="c-rec" className="label">Work order</label>
             <select id="c-rec" className="input" value={record} onChange={(e) => setRecord(e.target.value)}>
-              {openMaintenance.map((m) => <option key={m.id} value={m.id}>{m.type} — {m.description}</option>)}
+              {openMaintenance.map((m) => <option key={m.id} value={m.id}>{m.type} · {m.description}</option>)}
             </select></div>
           <div><label htmlFor="c-res" className="label">Resolution *</label><textarea id="c-res" className="input min-h-[80px]" value={resolution} onChange={(e) => setResolution(e.target.value)} /></div>
           <div><label htmlFor="c-cost" className="label">Cost (USD)</label><input id="c-cost" type="number" min="0" step="0.01" className="input" value={cost} onChange={(e) => setCost(e.target.value)} /></div>
           <fieldset className="space-y-2"><legend className="label">Outcome</legend>
             <label className="flex items-center gap-2"><input type="radio" checked={backInService} onChange={() => setBackInService(true)} className="h-5 w-5 accent-brand-yellow" /> Return to service (available)</label>
-            <label className="flex items-center gap-2"><input type="radio" checked={!backInService} onChange={() => setBackInService(false)} className="h-5 w-5 accent-brand-yellow" /> Beyond repair — retire unit</label>
+            <label className="flex items-center gap-2"><input type="radio" checked={!backInService} onChange={() => setBackInService(false)} className="h-5 w-5 accent-brand-yellow" /> Beyond repair: retire unit</label>
           </fieldset>
         </div>
       </Dialog>

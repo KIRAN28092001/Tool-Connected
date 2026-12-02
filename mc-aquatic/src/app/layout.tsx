@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
+
+// App typeface, self-hosted at build time. Exposed as --font-sans for Tailwind's `font-sans`.
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "MC Aquatic", template: "%s · MC Aquatic" },
@@ -23,7 +27,7 @@ const themeScript = `try{var t=localStorage.getItem('tc-theme');if(t==='dark'||(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning style={{ ["--font-sans" as string]: "'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}>
+    <html lang="en" suppressHydrationWarning className={sans.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -77,7 +77,7 @@ async function LaborDashboard({ firstName, userId, stats }: { firstName: string;
         </Section>
       )}
       {(incoming?.length ?? 0) > 0 && (
-        <Section title="Incoming transfers — confirm receipt">
+        <Section title="Incoming transfers: confirm receipt">
           <TransferList rows={incoming as Row[]} />
         </Section>
       )}
@@ -138,7 +138,7 @@ async function LeadDashboard({ firstName, userId, stats }: { firstName: string; 
 
   return (
     <div className="space-y-5">
-      <PageHeader title={`Good to see you, ${firstName}`} subtitle="Project Lead dashboard — approvals, custody and accountability for your projects." actions={<Link href="/inventory/new" className="btn btn-outline"><Plus className="h-5 w-5" aria-hidden /> Add tool</Link>} />
+      <PageHeader title={`Good to see you, ${firstName}`} subtitle="Project Lead dashboard: approvals, custody and accountability for your projects." actions={<Link href="/inventory/new" className="btn btn-outline"><Plus className="h-5 w-5" aria-hidden /> Add tool</Link>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Pending approvals" value={stats.pending_requests} icon={ClipboardCheck} accent="yellow" href="/requests?tab=approvals" />
         <StatCard label="Transfers to review" value={stats.transfers_to_review} icon={ArrowLeftRight} accent="blue" href="/transfers" />
@@ -187,7 +187,7 @@ async function CompanyDashboard({ firstName, role, stats }: { firstName: string;
   return (
     <div className="space-y-5">
       <PageHeader
-        title={im ? `Inventory control — ${firstName}` : `Company overview — ${firstName}`}
+        title={im ? `Inventory control, ${firstName}` : `Company overview, ${firstName}`}
         subtitle={`${ROLE_LABEL[role]} dashboard · all projects`}
         actions={
           <>

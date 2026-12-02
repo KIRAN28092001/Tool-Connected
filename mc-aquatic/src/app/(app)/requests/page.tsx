@@ -64,7 +64,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
       : ((pm.data ?? []) as Row[]).map((m) => m.project).filter((p) => p && ["active", "planning"].includes(p.status)).map((p: Row) => ({ id: p.id, name: p.name }));
   }
   const NEW_STATUS: Record<string, { label: string; tone: "yellow" | "green" | "blue" | "purple" | "red" | "gray" }> = {
-    submitted: { label: "Submitted", tone: "yellow" }, approved: { label: "Approved — to buy", tone: "purple" }, ordered: { label: "Ordered", tone: "blue" },
+    submitted: { label: "Submitted", tone: "yellow" }, approved: { label: "Approved: to buy", tone: "purple" }, ordered: { label: "Ordered", tone: "blue" },
     received: { label: "Received", tone: "green" }, rejected: { label: "Rejected", tone: "red" }, cancelled: { label: "Cancelled", tone: "gray" },
   };
 
@@ -127,7 +127,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                         </p>
                         {n.notes && <p className="text-xs text-zinc-500">Note: {n.notes}</p>}
                         {n.review_comment && <p className="mt-1 rounded-lg bg-zinc-100 px-2 py-1 text-xs dark:bg-zinc-800">{n.reviewer?.full_name ?? "Reviewer"}: “{n.review_comment}”</p>}
-                        {n.tool && <p className="mt-1 text-sm">Now in catalog: <Link className="link" href={`/catalog/${n.tool.id}`}>{n.tool.parent_code} — {n.tool.name}</Link></p>}
+                        {n.tool && <p className="mt-1 text-sm">Now in catalog: <Link className="link" href={`/catalog/${n.tool.id}`}>{n.tool.parent_code} · {n.tool.name}</Link></p>}
                       </div>
                       <NewToolRequestActions req={n} canReview={canReview} canCancel={n.requester_id === profile.id || canReview} tools={newReqTools} />
                     </div>

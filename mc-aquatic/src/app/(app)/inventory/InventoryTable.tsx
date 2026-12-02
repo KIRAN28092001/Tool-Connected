@@ -81,7 +81,7 @@ export function InventoryTable({ items, categories }: { items: CatalogItem[]; ca
                   <td>{i.category_name}</td>
                   <td className="text-right"><Badge tone={i.available_units === 0 ? "red" : low ? "yellow" : "green"}>{i.available_units}/{i.total_units}</Badge></td>
                   <td className="tabular-nums">{i.checked_out_units}</td>
-                  <td>{i.attention_units > 0 ? <Badge tone="orange">{i.attention_units}</Badge> : "—"}</td>
+                  <td>{i.attention_units > 0 ? <Badge tone="orange">{i.attention_units}</Badge> : "-"}</td>
                   <td><WarrantySummary active={i.warranty_active_units} expired={i.warranty_expired_units} unknown={i.warranty_unknown_units} /></td>
                   <td className="text-xs">{i.home_project_name ?? "Crib"}</td>
                   <td className="text-right tabular-nums">{money((Number(i.purchase_value) || 0) * i.total_units)}</td>

@@ -43,7 +43,7 @@ export function InventoryAdmin({ toolId, archived, isAdmin, parentCode, nextUnit
     const { error } = await createClient().from("parent_tools").update({ is_archived: !archived }).eq("id", toolId);
     setBusy(false);
     if (error) return toast("error", errorMessage(error));
-    toast("success", archived ? "Tool restored to catalog" : "Tool archived — hidden from the request catalog");
+    toast("success", archived ? "Tool restored to catalog" : "Tool archived and hidden from the request catalog");
     setArchive(false);
     router.refresh();
   }

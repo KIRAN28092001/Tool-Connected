@@ -58,7 +58,7 @@ export default async function TransferPage({ params }: { params: Promise<{ id: s
           {t.photo_urls?.length > 0 && <EvidencePhotos paths={t.photo_urls} />}
           {((acks ?? []) as Row[]).map((a) => (
             <p key={a.id} className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">
-              {a.accepted ? "Accepted" : "Declined"} by {a.user?.full_name} via {a.method === "scan" ? `barcode scan (${a.scanned_code})` : "in-app confirmation"} · {fmtDateTime(a.created_at)}{a.comment ? ` — “${a.comment}”` : ""}
+              {a.accepted ? "Accepted" : "Declined"} by {a.user?.full_name} via {a.method === "scan" ? `barcode scan (${a.scanned_code})` : "in-app confirmation"} · {fmtDateTime(a.created_at)}{a.comment ? ` · “${a.comment}”` : ""}
             </p>
           ))}
           <TransferActions

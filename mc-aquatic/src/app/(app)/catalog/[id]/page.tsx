@@ -60,13 +60,13 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ id:
               target={{ id: t.id, name: t.name, brand: t.brand, parent_code: t.parent_code, available_units: t.available_units }}
               projects={requestProjects}
               loanDays={Number(loan?.value ?? 7)}
-              label={available ? "Request this tool" : "Unavailable — join queue"}
+              label={available ? "Request this tool" : "Unavailable: join queue"}
               className={`btn btn-lg w-full ${available ? "btn-primary" : "btn-outline"}`}
             />
           )}
           <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-            <dt className="text-zinc-500">Home project</dt><dd className="font-semibold">{t.home_project_name ?? "—"}</dd>
-            <dt className="text-zinc-500">Storage</dt><dd className="font-semibold">{t.storage_location ?? "—"}</dd>
+            <dt className="text-zinc-500">Home project</dt><dd className="font-semibold">{t.home_project_name ?? "-"}</dd>
+            <dt className="text-zinc-500">Storage</dt><dd className="font-semibold">{t.storage_location ?? "-"}</dd>
             <dt className="text-zinc-500">Times requested</dt><dd className="font-semibold">{t.times_requested}</dd>
             {t.maintenance_interval_days && (<><dt className="text-zinc-500">Service interval</dt><dd className="font-semibold">{t.maintenance_interval_days} days</dd></>)}
           </dl>
@@ -94,9 +94,9 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ id:
                         {u.project_name && u.holder_name && <div className="text-xs text-zinc-500">{u.project_name}</div>}
                         {u.approved_by && <div className="text-xs text-zinc-500">Approved by {u.approved_by}</div>}
                       </td>
-                      <td className="whitespace-nowrap">{u.checked_out_at ? fmtDate(u.checked_out_at) : "—"}</td>
+                      <td className="whitespace-nowrap">{u.checked_out_at ? fmtDate(u.checked_out_at) : "-"}</td>
                       <td className={`whitespace-nowrap ${isOverdue(u.expected_return_date) ? "font-bold text-red-700 dark:text-red-400" : ""}`}>
-                        {u.expected_return_date ? fmtDate(u.expected_return_date) : "—"}
+                        {u.expected_return_date ? fmtDate(u.expected_return_date) : "-"}
                         {isOverdue(u.expected_return_date) && <div className="text-xs">Overdue</div>}
                       </td>
                     </tr>

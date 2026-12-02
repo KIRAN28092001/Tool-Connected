@@ -104,13 +104,13 @@ export function AssignToolButton({
       >
         <div className="space-y-3">
           {unit ? (
-            <p className="rounded-xl bg-zinc-100 p-3 text-sm dark:bg-zinc-800"><span className="font-mono font-bold">{unit.code}</span> — {unit.name}</p>
+            <p className="rounded-xl bg-zinc-100 p-3 text-sm dark:bg-zinc-800"><span className="font-mono font-bold">{unit.code}</span> · {unit.name}</p>
           ) : (
             <div>
               <label htmlFor="as-unit-q" className="label">Tool unit</label>
               <input id="as-unit-q" className="input" placeholder="Search available tools, or type/scan a barcode" value={unitQuery} onChange={(e) => { setUnitQuery(e.target.value); setCode(e.target.value.toUpperCase()); }} />
               <select aria-label="Available tool units" className="input mt-2" size={6} value={code} onChange={(e) => setCode(e.target.value)}>
-                {unitMatches.map((u) => <option key={u.id} value={u.unit_code}>{u.unit_code} — {u.parent?.name}{u.location ? ` · ${u.location}` : ""}</option>)}
+                {unitMatches.map((u) => <option key={u.id} value={u.unit_code}>{u.unit_code} · {u.parent?.name}{u.location ? ` · ${u.location}` : ""}</option>)}
               </select>
               <p className="help">{units.length} available unit(s). Only available tools can be assigned.</p>
             </div>
@@ -122,7 +122,7 @@ export function AssignToolButton({
               <label htmlFor="as-person" className="label">Person</label>
               <select id="as-person" className="input" value={holder} onChange={(e) => setHolder(e.target.value)}>
                 <option value="">Select person…</option>
-                {people.map((p) => <option key={p.id} value={p.id}>{p.full_name}{p.employee_code ? ` (${p.employee_code})` : ""}{p.job_title ? ` — ${p.job_title}` : ""}</option>)}
+                {people.map((p) => <option key={p.id} value={p.id}>{p.full_name}{p.employee_code ? ` (${p.employee_code})` : ""}{p.job_title ? ` · ${p.job_title}` : ""}</option>)}
               </select>
             </div>
           )}

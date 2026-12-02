@@ -46,7 +46,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
       {r.status === "approved" && stage.stage === "awaiting_pick" && (
         <div className="flex flex-col gap-3 rounded-2xl border-4 border-violet-500 bg-violet-50 p-5 dark:bg-violet-950/40 sm:flex-row sm:items-center sm:justify-between" role="status">
           <div>
-            <div className="text-lg font-extrabold text-violet-950 dark:text-violet-100">Approved — the warehouse is picking it</div>
+            <div className="text-lg font-extrabold text-violet-950 dark:text-violet-100">Approved: the warehouse is picking it</div>
             <p className="text-sm text-violet-950 dark:text-violet-200">
               Pick ticket <span className="font-mono font-bold">{stage.ticket}</span>. You&apos;ll be notified as soon as the tool is staged for pickup.
             </p>
@@ -83,7 +83,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
       )}
       {queuePos ? (
         <div className="rounded-2xl border-2 border-violet-300 bg-violet-50 p-4 text-sm font-semibold text-violet-950 dark:bg-violet-950/40 dark:text-violet-100" role="status">
-          Queue position #{queuePos as number} — you&apos;ll be notified the moment a unit is reserved.
+          Queue position #{queuePos as number}. You&apos;ll be notified the moment a unit is reserved.
         </div>
       ) : null}
 

@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
                     <Badge tone={p.status === "active" ? "green" : p.status === "planning" ? "blue" : p.status === "on_hold" ? "yellow" : "gray"}>{p.status.replace("_", " ")}</Badge>
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-zinc-700 dark:text-zinc-300">{p.description}</p>
-                  <p className="mt-2 flex items-center gap-1 text-xs text-zinc-500"><MapPin className="h-3 w-3" aria-hidden /> {p.location ?? "—"}</p>
+                  <p className="mt-2 flex items-center gap-1 text-xs text-zinc-500"><MapPin className="h-3 w-3" aria-hidden /> {p.location ?? "-"}</p>
                   <p className="mt-1 text-xs text-zinc-500">{fmtDate(p.start_date)} – {fmtDate(p.end_date)}</p>
                   <div className="mt-3 text-sm"><span className="font-semibold">Lead:</span> {leads.join(", ") || "Unassigned"} · <span className="font-semibold">Crew:</span> {crew}</div>
                   {s && (

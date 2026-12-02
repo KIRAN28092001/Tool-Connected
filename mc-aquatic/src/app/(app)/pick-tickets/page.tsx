@@ -31,7 +31,7 @@ export default async function PickTicketsPage({ searchParams }: { searchParams: 
   // group open tickets by pick location so the crib can walk one shelf at a time
   const groups = new Map<string, Row[]>();
   for (const r of rows) {
-    const k = tab === "open" ? r.pick_from ?? r.parent?.storage_location ?? "Tool crib" : r.project?.name ?? "—";
+    const k = tab === "open" ? r.pick_from ?? r.parent?.storage_location ?? "Tool crib" : r.project?.name ?? "-";
     groups.set(k, [...(groups.get(k) ?? []), r]);
   }
 
@@ -46,7 +46,7 @@ export default async function PickTicketsPage({ searchParams }: { searchParams: 
         <nav className="flex gap-2 overflow-x-auto" aria-label="Pick ticket views">
           {[
             ["open", `To pick (${nOpen})`],
-            ["staged", `Staged — awaiting pickup (${nStaged})`],
+            ["staged", `Staged, awaiting pickup (${nStaged})`],
             ["done", "Completed / cancelled"],
           ].map(([k, l]) => (
             <Link key={k} href={`/pick-tickets?tab=${k}`} aria-current={tab === k ? "page" : undefined} className={cn("chip shrink-0", tab === k ? "border-brand-charcoal bg-brand-charcoal text-white dark:border-brand-yellow dark:bg-brand-yellow dark:text-black" : "border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900")}>
@@ -56,7 +56,7 @@ export default async function PickTicketsPage({ searchParams }: { searchParams: 
         </nav>
       </div>
 
-      <h1 className="hidden text-xl font-bold print:block">Pick list — {new Date().toLocaleString()}</h1>
+      <h1 className="hidden text-xl font-bold print:block">Pick list, {new Date().toLocaleString()}</h1>
 
       {rows.length === 0 ? (
         <EmptyState icon={PackageCheck} title={tab === "open" ? "Nothing to pick" : tab === "staged" ? "Nothing waiting for pickup" : "No closed tickets yet"}>

@@ -63,7 +63,7 @@ export function LabelCenter({ parents, units, labels, org, defaultSize, initialP
   }
   async function png() {
     if (!labelData.length) return toast("error", "Select at least one unit");
-    if (labelData.length > 20) return toast("error", "PNG export is limited to 20 labels — use PDF for larger batches");
+    if (labelData.length > 20) return toast("error", "PNG export is limited to 20 labels. Use PDF for larger batches");
     labelData.forEach((l) => downloadPNG(l, size));
     await record();
   }
@@ -152,7 +152,7 @@ export function LabelCenter({ parents, units, labels, org, defaultSize, initialP
         {labelData.length > 0 && <h2 className="mb-2 mt-6 text-lg font-extrabold">Preview</h2>}
       </div>
 
-      {/* Preview — identical pixels to the printed / PDF labels */}
+      {/* Preview: identical pixels to the printed / PDF labels */}
       {previews.length > 0 && (
         <div className="flex flex-wrap gap-3">
           {previews.map((p) => (
@@ -161,7 +161,7 @@ export function LabelCenter({ parents, units, labels, org, defaultSize, initialP
           ))}
         </div>
       )}
-      {labelData.length > PREVIEW_MAX && <p className="text-sm text-zinc-500">Previewing the first {PREVIEW_MAX} labels — Print and PDF include all {labelData.length}.</p>}
+      {labelData.length > PREVIEW_MAX && <p className="text-sm text-zinc-500">Previewing the first {PREVIEW_MAX} labels. Print and PDF include all {labelData.length}.</p>}
     </div>
   );
 }

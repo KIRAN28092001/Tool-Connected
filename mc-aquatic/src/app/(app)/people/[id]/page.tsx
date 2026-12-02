@@ -61,7 +61,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
             {[...byProject.entries()].map(([proj, items]) => (
               <div key={proj}>
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
-                  {proj} {items[0].project_status === "completed" && <Badge tone="red">Project completed — return these</Badge>}
+                  {proj} {items[0].project_status === "completed" && <Badge tone="red">Project completed, return these</Badge>}
                 </h3>
                 <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   {items.map((a) => (

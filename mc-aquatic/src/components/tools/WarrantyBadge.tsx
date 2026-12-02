@@ -14,7 +14,7 @@ export function WarrantyBadge({ expires, short = false }: { expires: string | nu
 
 /** Parent-level summary: green active count, red expired count, grey unknown. */
 export function WarrantySummary({ active, expired, unknown }: { active: number; expired: number; unknown: number }) {
-  if (!active && !expired && !unknown) return <span className="text-xs text-zinc-500">—</span>;
+  if (!active && !expired && !unknown) return <span className="text-xs text-zinc-500">-</span>;
   return (
     <span className="flex flex-wrap gap-1">
       {active > 0 && <Badge tone="green">{active} active</Badge>}

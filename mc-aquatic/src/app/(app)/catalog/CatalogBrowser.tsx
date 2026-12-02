@@ -97,7 +97,7 @@ export function CatalogBrowser({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Request a tool</h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Search by name, brand, category, parent code, serial or barcode — or scan a label.</p>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Search by name, brand, category, parent code, serial or barcode, or scan a label.</p>
         </div>
         <NewToolRequestButton projects={requestProjects} categories={categories} initialName={q} label="Need a tool we don't have?" />
       </div>

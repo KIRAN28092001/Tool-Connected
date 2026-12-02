@@ -82,7 +82,7 @@ export function TransferList({ rows, empty = "No transfers." }: { rows: Row[]; e
                 {t.lead_review !== "pending" && <ReviewBadge status={t.lead_review} />}
               </div>
               <p className="truncate text-xs text-zinc-600 dark:text-zinc-400">
-                {t.transfer_number} · <span className="font-mono">{t.unit?.unit_code}</span> · {t.from_user?.full_name ?? "—"} → {t.to_user?.full_name ?? "—"} · {timeAgo(t.created_at)}
+                {t.transfer_number} · <span className="font-mono">{t.unit?.unit_code}</span> · {t.from_user?.full_name ?? "-"} → {t.to_user?.full_name ?? "-"} · {timeAgo(t.created_at)}
               </p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-zinc-400" aria-hidden />

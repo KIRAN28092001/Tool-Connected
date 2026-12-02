@@ -64,7 +64,7 @@ export function ProjectLifecycle({ project, isAdmin, canComplete }: { project: R
       </Dialog>
 
       <ConfirmDialog open={confirm === "delete"} onClose={() => setConfirm(null)} onConfirm={remove} busy={busy} tone="danger" title={`Delete ${project.name}?`} confirmLabel="Delete project">
-        This permanently removes the project and its team list. It only works for projects that were never used — if any tools were requested, issued or transferred on it, mark it complete instead so the records are kept.
+        This permanently removes the project and its team list. It only works for projects that were never used. If any tools were requested, issued or transferred on it, mark it complete instead so the records are kept.
       </ConfirmDialog>
 
       <Dialog open={!!result} onClose={() => setResult(null)} title={`${project.name} is complete`} size="lg">
@@ -77,7 +77,7 @@ export function ProjectLifecycle({ project, isAdmin, canComplete }: { project: R
               <>
                 <p className="font-semibold text-red-700 dark:text-red-400">{outstanding.length} tool(s) are still out. Each holder has been notified.</p>
                 <ul className="max-h-64 space-y-1 overflow-y-auto">
-                  {outstanding.map((o) => <li key={o.checkout_id}><strong>{o.holder_name}</strong> — <span className="font-mono">{o.unit_code}</span> {o.tool} (due {fmtDate(o.expected_return_date)})</li>)}
+                  {outstanding.map((o) => <li key={o.checkout_id}><strong>{o.holder_name}</strong> · <span className="font-mono">{o.unit_code}</span> {o.tool} (due {fmtDate(o.expected_return_date)})</li>)}
                 </ul>
               </>
             )}

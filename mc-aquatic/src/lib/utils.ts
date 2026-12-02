@@ -26,14 +26,14 @@ export function homeForRole(role: Role | null | undefined): string {
 }
 
 export function fmtDate(value: string | null | undefined, opts: Intl.DateTimeFormatOptions = {}) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = value.length === 10 ? new Date(value + "T00:00:00") : new Date(value);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "-";
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", ...opts });
 }
 
 export function fmtDateTime(value: string | null | undefined) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(value);
   return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
@@ -61,7 +61,7 @@ export function todayPlus(days: number) {
 }
 
 export function money(v: number | null | undefined) {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   return v.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }
 
@@ -86,7 +86,7 @@ export const STATUS_META: Record<ToolStatus, { label: string; tone: Tone }> = {
 export const REQUEST_META: Record<RequestStatus, { label: string; tone: Tone }> = {
   pending: { label: "Pending Approval", tone: "yellow" },
   approved: { label: "Ready for Collection", tone: "green" },
-  waitlisted: { label: "Approved — Waitlisted", tone: "purple" },
+  waitlisted: { label: "Approved: Waitlisted", tone: "purple" },
   rejected: { label: "Rejected", tone: "red" },
   cancelled: { label: "Cancelled", tone: "gray" },
   fulfilled: { label: "Collected", tone: "blue" },

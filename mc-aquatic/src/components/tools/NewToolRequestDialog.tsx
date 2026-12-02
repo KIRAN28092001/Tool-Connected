@@ -82,7 +82,7 @@ export function NewToolRequestButton({
             <div><label htmlFor="nt-brand" className="label">Brand (if known)</label><input id="nt-brand" className="input" value={f.brand} onChange={set("brand")} placeholder="e.g. Hilti" /></div>
             <div><label htmlFor="nt-model" className="label">Model (if known)</label><input id="nt-model" className="input" value={f.model} onChange={set("model")} placeholder="e.g. DD 250-CA" /></div>
             <div className="sm:col-span-2">
-              <label htmlFor="nt-purpose" className="label">Purpose — what is it for? <span className="text-red-700">*</span></label>
+              <label htmlFor="nt-purpose" className="label">Purpose: what is it for? <span className="text-red-700">*</span></label>
               <textarea id="nt-purpose" className="input min-h-[80px]" value={f.purpose} onChange={set("purpose")} placeholder="e.g. Coring 6-inch holes through the level 2 slab for plumbing risers" aria-invalid={!!errors.purpose} />
               {err("purpose")}
             </div>

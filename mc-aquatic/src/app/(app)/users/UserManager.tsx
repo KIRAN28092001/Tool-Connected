@@ -87,7 +87,7 @@ export function UserManager({ meId, users, members, projects, holding, invitatio
     });
     setBusy(false);
     if (error) return toast("error", errorMessage(error));
-    toast("success", deciding.approve ? `${deciding.user.full_name} approved — they can now sign in.` : `${deciding.user.full_name}'s registration rejected.`);
+    toast("success", deciding.approve ? `${deciding.user.full_name} approved. They can now sign in.` : `${deciding.user.full_name}'s registration rejected.`);
     setDeciding(null);
     router.refresh();
   }
@@ -131,7 +131,7 @@ export function UserManager({ meId, users, members, projects, holding, invitatio
                     <td className="text-xs">{u.registration_source === "invite" ? `Invited as ${ROLE_LABEL[u.role as Role]}` : "Self-registered"}</td>
                     <td className="text-xs">{u.email_verified_at ? <Badge tone="green">Verified {timeAgo(u.email_verified_at)}</Badge> : <Badge tone="yellow">Code not entered</Badge>}</td>
                     <td>{u.approval_status === "pending_approval" ? <Badge tone="yellow">Awaiting approval</Badge> : u.approval_status === "rejected" ? <Badge tone="red">Rejected</Badge> : <Badge tone="gray">Awaiting e-mail code</Badge>}</td>
-                    <td className="max-w-[220px] text-xs">{u.requested_note ?? u.rejection_reason ?? "—"}</td>
+                    <td className="max-w-[220px] text-xs">{u.requested_note ?? u.rejection_reason ?? "-"}</td>
                     <td className="whitespace-nowrap">
                       <button className="btn btn-primary btn-sm" disabled={busy || !u.email_verified_at} onClick={() => openDecision(u, true)} title={u.email_verified_at ? "Approve" : "They must verify their e-mail first"}><Check className="h-4 w-4" aria-hidden /> Approve</button>{" "}
                       {u.approval_status !== "rejected" && <button className="btn btn-outline btn-sm" disabled={busy} onClick={() => openDecision(u, false)}><X className="h-4 w-4" aria-hidden /> Reject</button>}
@@ -157,7 +157,7 @@ export function UserManager({ meId, users, members, projects, holding, invitatio
                     <td><Badge tone={ROLE_TONE[i.role as Role]} dot={false}>{ROLE_LABEL[i.role as Role]}</Badge></td>
                     <td>{i.status === "pending" ? <Badge tone="yellow">Pending</Badge> : i.status === "accepted" ? <Badge tone="green">Accepted {timeAgo(i.accepted_at)}</Badge> : <Badge tone="gray">Revoked</Badge>}</td>
                     <td className="whitespace-nowrap text-xs" title={fmtDateTime(i.last_sent_at)}>{timeAgo(i.last_sent_at)}{i.send_count > 1 ? ` · sent ${i.send_count}×` : ""}</td>
-                    <td className="text-xs">{i.inviter?.full_name ?? "—"}</td>
+                    <td className="text-xs">{i.inviter?.full_name ?? "-"}</td>
                     <td className="whitespace-nowrap">
                       {i.status === "pending" && (
                         <>
@@ -193,8 +193,8 @@ export function UserManager({ meId, users, members, projects, holding, invitatio
               <tr key={u.id}>
                 <td><a href={`/people/${u.id}`} className="font-semibold hover:underline">{u.full_name}{u.id === meId && " (you)"}</a><div className="text-xs text-zinc-500">{u.email}{u.job_title ? ` · ${u.job_title}` : ""}</div></td>
                 <td><Badge tone={ROLE_TONE[u.role as Role]} dot={false}>{ROLE_LABEL[u.role as Role]}</Badge></td>
-                <td className="font-mono text-xs">{u.employee_code ?? "—"}</td>
-                <td className="text-xs">{projectsOf(u.id).map((m) => `${m.project?.name}${m.member_role === "lead" ? " (lead)" : ""}`).join(", ") || "—"}</td>
+                <td className="font-mono text-xs">{u.employee_code ?? "-"}</td>
+                <td className="text-xs">{projectsOf(u.id).map((m) => `${m.project?.name}${m.member_role === "lead" ? " (lead)" : ""}`).join(", ") || "-"}</td>
                 <td className="tabular-nums">{holding[u.id] ?? 0}</td>
                 <td>{u.is_active ? <Badge tone="green">Active</Badge> : <Badge tone="gray">Inactive</Badge>}</td>
                 <td className="whitespace-nowrap">

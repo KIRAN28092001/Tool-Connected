@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     .select("id")
     .single();
   if (invErr || !inv) {
-    return NextResponse.json({ error: invErr?.code === "23505" ? "This e-mail already has a pending invitation — use Resend." : invErr?.message ?? "Could not create invitation" }, { status: 400 });
+    return NextResponse.json({ error: invErr?.code === "23505" ? "This e-mail already has a pending invitation. Use Resend." : invErr?.message ?? "Could not create invitation" }, { status: 400 });
   }
 
   const { error: sendErr } = await admin.auth.admin.inviteUserByEmail(b.email, {

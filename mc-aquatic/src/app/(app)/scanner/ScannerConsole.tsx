@@ -164,7 +164,7 @@ export function ScannerConsole({
       mode === "collect"
         ? { title: "Checked out", detail: `${d.unit_code} is now checked out to ${d.holder}. Due back ${d.expected_return_date}.` }
         : mode === "return"
-          ? { title: "Returned", detail: `${d.unit_code} checked in — status: ${String(d.new_status).replace(/_/g, " ")}.` }
+          ? { title: "Returned", detail: `${d.unit_code} checked in, status: ${String(d.new_status).replace(/_/g, " ")}.` }
           : mode === "issue"
             ? { title: "Issued", detail: `${d.unit_code} issued to ${d.holder}.` }
             : { title: "Transfer received", detail: `${d.unit_code} is now in your custody.` };
@@ -322,7 +322,7 @@ export function ScannerConsole({
       >
         {unit && (
           <p>
-            <span className="font-mono font-bold">{unit.unit_code}</span> — {unit.parent?.name}
+            <span className="font-mono font-bold">{unit.unit_code}</span> · {unit.parent?.name}
             {mode === "return" && <> will be checked in as <strong>{condition.replace(/_/g, " ")}</strong>.</>}
             {mode === "collect" && <> will be recorded as checked out to the approved requester. You become responsible for it.</>}
             {mode === "issue" && <> will be issued to <strong>{people.find((p) => p.id === holder)?.full_name}</strong> until {due}.</>}

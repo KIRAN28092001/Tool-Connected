@@ -120,8 +120,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       summary: [
         { label: "Checkouts (90d)", value: (co ?? []).length },
         { label: "Never used", value: rows.filter((r) => r.a.n === 0).length },
-        { label: "Highest utilization", value: rows[0] ? `${rows[0].util}%` : "—" },
-        { label: "Avg utilization", value: rows.length ? `${Math.round(rows.reduce((s, r) => s + r.util, 0) / rows.length)}%` : "—" },
+        { label: "Highest utilization", value: rows[0] ? `${rows[0].util}%` : "-" },
+        { label: "Avg utilization", value: rows.length ? `${Math.round(rows.reduce((s, r) => s + r.util, 0) / rows.length)}%` : "-" },
       ],
     };
   } else if (tab === "attention") {
@@ -136,7 +136,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       title: "Missing, damaged & maintenance tools",
       description: "Units blocked from checkout until cleared",
       columns: ["Unit", "Tool", "Status", "Condition", "Project", "Location", "Since", "Replacement value"],
-      rows: rows.map((u) => [u.unit_code, u.parent?.name, STATUS_META[u.status as ToolStatus].label, u.condition.replace(/_/g, " "), u.project?.name ?? "—", u.location, fmtDate(u.updated_at), u.parent?.purchase_value ? `$${Number(u.parent.purchase_value).toFixed(2)}` : "—"]),
+      rows: rows.map((u) => [u.unit_code, u.parent?.name, STATUS_META[u.status as ToolStatus].label, u.condition.replace(/_/g, " "), u.project?.name ?? "-", u.location, fmtDate(u.updated_at), u.parent?.purchase_value ? `$${Number(u.parent.purchase_value).toFixed(2)}` : "-"]),
       summary: [
         { label: "Missing", value: rows.filter((r) => r.status === "missing").length },
         { label: "Damaged", value: rows.filter((r) => r.status === "damaged").length },
@@ -179,7 +179,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       summary: [
         { label: "Requests", value: rows.length },
         { label: "Pending", value: rows.filter((r) => r.status === "pending").length },
-        { label: "Approval rate", value: rows.length ? `${Math.round((rows.filter((r) => ["approved", "fulfilled", "waitlisted"].includes(r.status)).length / Math.max(1, rows.filter((r) => r.status !== "pending" && r.status !== "cancelled").length)) * 100)}%` : "—" },
+        { label: "Approval rate", value: rows.length ? `${Math.round((rows.filter((r) => ["approved", "fulfilled", "waitlisted"].includes(r.status)).length / Math.max(1, rows.filter((r) => r.status !== "pending" && r.status !== "cancelled").length)) * 100)}%` : "-" },
         { label: "Employees", value: new Set(rows.map((r) => r.requester_id)).size },
       ],
     };

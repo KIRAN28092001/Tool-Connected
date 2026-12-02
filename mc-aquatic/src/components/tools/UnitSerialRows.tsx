@@ -106,7 +106,7 @@ export function UnitSerialRows({
           );
         })}
       </ul>
-      <p className="help">Serial numbers are for records and warranty claims only — tool checkout still uses the MC Aquatic barcode label.</p>
+      <p className="help">Serial numbers are for records and warranty claims only. Tool checkout still uses the MC Aquatic barcode label.</p>
     </div>
   );
 }

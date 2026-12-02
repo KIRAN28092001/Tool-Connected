@@ -38,12 +38,12 @@ export default async function MyToolsPage() {
         </Section>
       )}
       {pickingRows.length > 0 && (
-        <Section title="Approved — warehouse is picking">
+        <Section title="Approved: warehouse is picking">
           <RequestList rows={pickingRows} showRequester={false} />
         </Section>
       )}
       {(incoming?.length ?? 0) > 0 && (
-        <Section title="Incoming transfers — acknowledge receipt">
+        <Section title="Incoming transfers: acknowledge receipt">
           <TransferList rows={incoming as Row[]} />
         </Section>
       )}

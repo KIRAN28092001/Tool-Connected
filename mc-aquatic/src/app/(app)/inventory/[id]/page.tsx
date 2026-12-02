@@ -36,7 +36,7 @@ export default async function InventoryDetailPage({ params, searchParams }: { pa
         subtitle={<><span className="font-mono font-bold">{t.parent_code}</span> · {t.brand} · {(units ?? []).length} units{t.is_archived ? " · ARCHIVED" : ""}</>}
         actions={<><Link href={`/labels?parent=${t.id}`} className="btn btn-primary"><Tag className="h-5 w-5" aria-hidden /> Print labels</Link><Link href={`/catalog/${t.id}`} className="btn btn-outline">Custody view</Link></>}
       />
-      {created && <div className="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-3 font-semibold text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100" role="status">Tool created. Every unit below has its own Code 128 barcode — print labels and stick them on before issuing.</div>}
+      {created && <div className="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-3 font-semibold text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100" role="status">Tool created. Every unit below has its own Code 128 barcode. Print labels and stick them on before issuing.</div>}
 
       <Section title={`Individual units (${(units ?? []).length})`} action={<InventoryAdmin toolId={t.id} archived={t.is_archived} isAdmin={profile.role === "admin"} parentCode={t.parent_code} purchaseDate={t.purchase_date} nextUnit={Math.max(0, ...((units ?? []) as Row[]).map((u) => u.unit_number)) + 1} />}>
         <div className="-mx-4 overflow-x-auto sm:-mx-5">
@@ -47,11 +47,11 @@ export default async function InventoryDetailPage({ params, searchParams }: { pa
                 <tr key={u.id}>
                   <td className="w-44"><Link href={`/units/${u.id}`} aria-label={`Open unit ${u.unit_code}`}><Barcode value={u.unit_code} height={36} width={1.2} fontSize={11} className="h-auto w-40 rounded bg-white" /></Link></td>
                   <td className="whitespace-nowrap"><Link href={`/units/${u.id}`} className="font-mono font-bold hover:underline">{u.unit_code}</Link></td>
-                  <td className="font-mono text-xs">{u.serial_number ?? "—"}{u.purchase_date && <div className="font-sans text-[11px] text-zinc-500">Bought {fmtDate(u.purchase_date)}</div>}</td>
+                  <td className="font-mono text-xs">{u.serial_number ?? "-"}{u.purchase_date && <div className="font-sans text-[11px] text-zinc-500">Bought {fmtDate(u.purchase_date)}</div>}</td>
                   <td><WarrantyBadge expires={u.warranty_expires_on} /></td>
                   <td><ToolStatusBadge status={u.status} /></td>
                   <td><ConditionBadge condition={u.condition} /></td>
-                  <td className="text-sm">{u.holder?.full_name ? <>{u.holder.full_name}<div className="text-xs text-zinc-500">{u.project?.name}</div></> : u.location ?? "—"}</td>
+                  <td className="text-sm">{u.holder?.full_name ? <>{u.holder.full_name}<div className="text-xs text-zinc-500">{u.project?.name}</div></> : u.location ?? "-"}</td>
                   <td className="whitespace-nowrap text-sm">{fmtDate(u.next_maintenance_due)}</td>
                   <td>{u.status === "available" && <AssignToolButton unit={{ code: u.unit_code, name: t.name, projectId: t.home_project_id }} label="Assign" />}</td>
                 </tr>

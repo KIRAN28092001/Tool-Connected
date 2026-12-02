@@ -59,7 +59,7 @@ export function MemberManager({ projectId, members, candidates, isAdmin, canMana
           <label htmlFor="add-member" className="label">Add member</label>
           <select id="add-member" className="input" value={userId} onChange={(e) => setUserId(e.target.value)}>
             <option value="">Select person…</option>
-            {options.map((c) => <option key={c.id} value={c.id}>{c.full_name} — {ROLE_LABEL[c.role as keyof typeof ROLE_LABEL]}</option>)}
+            {options.map((c) => <option key={c.id} value={c.id}>{c.full_name} · {ROLE_LABEL[c.role as keyof typeof ROLE_LABEL]}</option>)}
           </select>
           {isAdmin && (
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="h-5 w-5 accent-brand-yellow" checked={asLead} onChange={(e) => setAsLead(e.target.checked)} /> Assign as Project Lead</label>

@@ -160,11 +160,11 @@ export function ParentToolForm({ categories, projects, tool, prefill }: { catego
             <div>
               {input("quantity", "Quantity (units)", { type: "number", min: 1, max: 500, inputMode: "numeric" }, true)}
               <p className="help">
-                Parent code preview: <span className="font-mono font-bold">{catCode ? `${brandPrefix}-${catCode}-###` : "choose brand & category"}</span> — each unit gets its own barcode (…-01, -02…).
+                Parent code preview: <span className="font-mono font-bold">{catCode ? `${brandPrefix}-${catCode}-###` : "choose brand & category"}</span>. Each unit gets its own barcode (…-01, -02…).
               </p>
             </div>
           )}
-          {input("storage_location", "Storage location", { placeholder: "Tool Crib A — Shelf 1" })}
+          {input("storage_location", "Storage location", { placeholder: "Tool Crib A, Shelf 1" })}
         </div>
       </div>
 
@@ -188,7 +188,7 @@ export function ParentToolForm({ categories, projects, tool, prefill }: { catego
       {!tool && qty > 0 && (
         <section className="card card-pad" aria-labelledby="serials-h">
           <h2 id="serials-h" className="text-base font-extrabold">Serial numbers &amp; warranty</h2>
-          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Optional. Record the manufacturer serial for each of the {qty} unit{qty > 1 ? "s" : ""} — type it or scan the barcode on the tool&apos;s nameplate.</p>
+          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Optional. Record the manufacturer serial for each of the {qty} unit{qty > 1 ? "s" : ""}. Type it or scan the barcode on the tool&apos;s nameplate.</p>
           <UnitSerialRows rows={serials} onChange={setSerials} defaultPurchase={f.purchase_date} errors={serialErrors} codePrefix={catCode ? `${brandPrefix}-${catCode}-###` : undefined} />
         </section>
       )}
