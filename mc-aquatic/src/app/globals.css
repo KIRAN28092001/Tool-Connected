@@ -11,8 +11,9 @@
   }
   html {
     -webkit-tap-highlight-color: transparent;
-    /* Base text size 15px (was the browser default 16px); all rem-based text and spacing scale with it. */
-    font-size: 93.75%;
+    /* Main content base text 13px (browser default is 16px); all rem-based text and spacing scale with it.
+       The left sidebar is set to 14px separately (.sidebar-text). */
+    font-size: 81.25%;
   }
   body {
     @apply bg-stone-100 text-zinc-900 antialiased dark:bg-brand-coal dark:text-zinc-100;
@@ -98,4 +99,33 @@
   body {
     background: white !important;
   }
+}
+
+/* Left sidebar and phone slide-out menu: 14px text, independent of the 13px root.
+   Sizes are em-based so they follow the sidebar's own 14px instead of the root. */
+.sidebar-text {
+  font-size: 14px;
+}
+.sidebar-text .text-sm {
+  font-size: 1em;            /* menu items, user name: 14px */
+}
+.sidebar-text .text-xs {
+  font-size: 0.857em;        /* role line: 12px */
+}
+.sidebar-text .text-base {
+  font-size: 1.143em;        /* "MC Aquatic" wordmark: 16px */
+}
+.sidebar-text .text-\[11px\] {
+  font-size: 0.786em;        /* "Inventory & Tracking": 11px */
+}
+
+/* Main content (right side): regular and small text at 13px, smallest labels (table headers, badges) at 11px.
+   The sidebar rules above are more specific, so the sidebar keeps its 14px sizes. */
+body .text-sm {
+  font-size: 13px;
+  line-height: 1.25rem;
+}
+body .text-xs {
+  font-size: 11px;
+  line-height: 1rem;
 }
